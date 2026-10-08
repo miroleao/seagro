@@ -154,7 +154,7 @@ export function RelatoriosAspiracoes({ dados }: { dados: DadosRelatorios }) {
   const colunasPreview = colunas.filter(c => c.padrao !== false).slice(0, 6);
 
   return (
-    <section className="card overflow-hidden">
+    <section id="relatorios" className="card overflow-hidden scroll-mt-6">
       {/* ── Abas ─────────────────────────────────────────────────────── */}
       <div className="px-5 pt-4 pb-3 border-b border-gray-100">
         <h2 className="font-semibold text-gray-900 mb-3">Relatórios</h2>

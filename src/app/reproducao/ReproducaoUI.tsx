@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { FlaskConical, Plus, Dna, Beef, Calendar, ChevronDown, ChevronRight } from "lucide-react";
+import { FlaskConical, Plus, Dna, Beef, Calendar, ChevronDown, ChevronRight, FileText } from "lucide-react";
 import { TabelaEmbrioes } from "./TabelaEmbrioes";
 import { EditarAspiracao } from "./EditarAspiracao";
 import { BotaoExcluirAsp } from "./BotaoExcluirAsp";
@@ -367,13 +367,20 @@ export function ReproducaoUI({ monthGroups, totalSessoesOPU, totalEmbrioes, tota
       </div>
 
       {/* Botão nova sessão */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 flex-wrap">
         <Link
           href="/reproducao/opu/nova"
           className="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors"
         >
           <Plus className="w-4 h-4" />
           Nova Sessão OPU
+        </Link>
+        <Link
+          href="/aspiracoes#relatorios"
+          className="inline-flex items-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 text-sm font-medium px-4 py-2.5 rounded-lg transition-colors"
+        >
+          <FileText className="w-4 h-4" />
+          Relatórios
         </Link>
         <p className="text-xs text-gray-400">Registre uma sessão com múltiplas doadoras de uma vez.</p>
       </div>
