@@ -9,6 +9,11 @@ import { ExcluirDoadoraBtn } from "./ExcluirDoadoraBtn";
 import { DesfechoBtn } from "@/components/ui/DesfechoBtn";
 import { ExportarPDF, type ColunaPDF } from "@/components/ui/ExportarPDF";
 import { FiltrosRapidos, type GrupoFiltro } from "@/components/ui/FiltrosRapidos";
+import {
+  SeletorExportarGenealogia,
+  SelecionarAnimalCheckbox,
+  ExportarTodosGenealogiaBotao,
+} from "@/components/SeletorExportarGenealogia";
 
 const STATUS_MAP: Record<string, { label: string; cls: string }> = {
   COLETANDO:  { label: "Coletando",  cls: "bg-purple-100 text-purple-700" },
@@ -224,6 +229,11 @@ export default async function DoadorasPage({
               nascido_se_agro:    d.nascido_se_agro ? "Sim" : "Não",
             }))}
           />
+          <ExportarTodosGenealogiaBotao
+            animais={filtrado}
+            nomeArquivoBase="genealogia_doadoras"
+            rotulo="Genealogia (CSV)"
+          />
           <Link
             href="/doadoras/novo"
             className="inline-flex items-center gap-1.5 bg-brand-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors shrink-0"
@@ -274,6 +284,12 @@ export default async function DoadorasPage({
         />
       </Suspense>
 
+      {/* ── Seleção de genealogia + listas ──────────────────────────────────── */}
+      <SeletorExportarGenealogia
+        animais={filtrado}
+        rotuloEntidade="doadoras"
+        nomeArquivoBase="genealogia_doadoras"
+      >
       {/* ── VIEW MOBILE — cards (visível apenas abaixo de md) ─────────────────── */}
       <div className="md:hidden space-y-3">
         {filtrado.length === 0 ? (
@@ -476,6 +492,7 @@ export default async function DoadorasPage({
                   {/* Nome clicável + indicador de pista */}
                   <td className="px-4 py-3 align-top">
                     <div className="flex items-center gap-1.5">
+                      <SelecionarAnimalCheckbox animalId={d.id} />
                       <Link
                         href={`/doadoras/${d.id}`}
                         className="font-semibold text-brand-700 hover:text-brand-900 hover:underline underline-offset-2 transition-colors"
@@ -600,6 +617,7 @@ export default async function DoadorasPage({
           </tbody>
         </table>
       </div>
+      </SeletorExportarGenealogia>
     </div>
   );
 }

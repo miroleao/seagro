@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowLeft, FlaskConical, Baby, Star, Trophy, Scale, Plus, TrendingUp, TrendingDown, ShoppingCart, Edit2, Gavel, Heart, ChevronRight } from "lucide-react";
 import { toggleParaPista, toggleNascidoSeAgro, toggleParaLeilao, salvarInfoLeilao, atualizarPeso, adicionarPremiacao, registrarPesagem, toggleEmbrioCdc, toggleEmbrioAdt, toggleEmbrioDna, atualizarLocalizacao, atualizarStatusReprodutivo, atualizarTouroPrenhez, adicionarSocio, removerSocio, criarESocio, atualizarGenealogia, atualizarRgn, atualizarPercentualProprio, atualizarValorParcela, corrigirPartos } from "./actions";
 import EditarGenealogyForm from "@/components/EditarGenealogyForm";
+import { ExportarGenealogiaBotao } from "@/components/ExportarGenealogiaBotao";
 import AnimalFotoUpload from "@/components/AnimalFotoUpload";
 import AnimalDocumentosUpload from "@/components/AnimalDocumentosUpload";
 import VendaLeilaoSection from "@/components/VendaLeilaoSection";
@@ -1379,7 +1380,10 @@ export default async function DoadoraDetalhePage({
       <div className="card overflow-hidden">
         {/* Genealogia sempre visível */}
         <div className="px-5 pt-5 pb-4">
-          <h2 className="font-semibold text-gray-900 mb-4 text-sm">Genealogia</h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-semibold text-gray-900 text-sm">Genealogia</h2>
+            <ExportarGenealogiaBotao animais={[doadora as any]} />
+          </div>
           <Genealogia animal={doadora} />
         </div>
 

@@ -26,6 +26,7 @@ import {
   atualizarValorParcelaMacho,
 } from "./actions";
 import EditarGenealogyForm from "@/components/EditarGenealogyForm";
+import { ExportarGenealogiaBotao } from "@/components/ExportarGenealogiaBotao";
 import AnimalFotoUpload from "@/components/AnimalFotoUpload";
 import AnimalDocumentosUpload from "@/components/AnimalDocumentosUpload";
 import VendaLeilaoSection from "@/components/VendaLeilaoSection";
@@ -914,7 +915,10 @@ export default async function MachoDetalhePage({
       {/* ── Genealogia ────────────────────────────────────── */}
       <div className="card overflow-hidden">
         <div className="p-5">
-          <h2 className="font-semibold text-gray-900 mb-4 text-sm">Genealogia</h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-semibold text-gray-900 text-sm">Genealogia</h2>
+            <ExportarGenealogiaBotao animais={[macho as any]} />
+          </div>
           <Genealogia animal={macho} />
         </div>
         <EditarGenealogyForm

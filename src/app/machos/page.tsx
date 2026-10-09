@@ -10,6 +10,11 @@ import { ExcluirMachoBtn } from "./ExcluirMachoBtn";
 import { EditarMachoInlineBtn } from "./EditarMachoInlineBtn";
 import { DesfechoBtn } from "@/components/ui/DesfechoBtn";
 import { FiltrosRapidos, type GrupoFiltro } from "@/components/ui/FiltrosRapidos";
+import {
+  SeletorExportarGenealogia,
+  SelecionarAnimalCheckbox,
+  ExportarTodosGenealogiaBotao,
+} from "@/components/SeletorExportarGenealogia";
 
 /** Calcula meses inteiros entre uma data ISO e hoje */
 function idadeEmMeses(nascimento: string | null): number | null {
@@ -182,6 +187,11 @@ export default async function MachosPage({
               };
             })}
           />
+          <ExportarTodosGenealogiaBotao
+            animais={filtrado}
+            nomeArquivoBase="genealogia_touros"
+            rotulo="Genealogia (CSV)"
+          />
           <Link
             href="/machos/novo"
             className="inline-flex items-center gap-1.5 bg-brand-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors shrink-0"
@@ -253,6 +263,12 @@ export default async function MachosPage({
         })}
       </div>
 
+      {/* ── Seleção de genealogia + listas ──────────────────────────────── */}
+      <SeletorExportarGenealogia
+        animais={filtrado}
+        rotuloEntidade="touros"
+        nomeArquivoBase="genealogia_touros"
+      >
       {/* ── Cards (mobile) ─────────────────────────────────────────────── */}
       <div className="md:hidden space-y-3">
         {filtrado.length === 0 ? (
@@ -428,6 +444,7 @@ export default async function MachosPage({
                     {/* Nome */}
                     <td className="px-4 py-3 align-top">
                       <div className="flex items-center gap-1.5">
+                        <SelecionarAnimalCheckbox animalId={m.id} />
                         <Link
                           href={`/machos/${m.id}`}
                           className="font-semibold text-brand-700 hover:text-brand-900 hover:underline underline-offset-2 transition-colors"
@@ -560,6 +577,7 @@ export default async function MachosPage({
           </tbody>
         </table>
       </div>
+      </SeletorExportarGenealogia>
     </div>
   );
 }
